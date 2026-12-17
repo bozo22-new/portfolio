@@ -73,5 +73,9 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
-// Arriving from the other page (/#about, /work#brewmap): the browser has jumped already, so just tidy the address.
-if (location.hash && location.hash !== '#main') history.replaceState(null, '', location.pathname + location.search);
+// Arriving from the other page (/#about, /work#brewmap): tidy the address, then jump (removing the hash cancels the browser's own jump).
+if (location.hash && location.hash !== '#main') {
+  const t = document.getElementById(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname + location.search);
+  if (t) addEventListener('load', () => t.scrollIntoView({ behavior: 'instant' }));
+}
