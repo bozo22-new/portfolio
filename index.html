@@ -21,7 +21,7 @@
 <div class="rail rail--l" data-rail aria-hidden="true"></div>
 <div class="rail rail--r" data-rail aria-hidden="true"></div>
 
-<header class="nav">
+<header class="nav" id="top">
   <a class="nav__logo" href="/" aria-label="Taksheel RJ, home"><svg class="doodle"><use href="#d-smile"/></svg></a>
   <a href="#about">about</a>
   <a href="/work">work</a>
@@ -36,6 +36,7 @@
         <p class="role" data-split>Web Developer</p>
         <h1 id="hero-title" class="hero__title">Building things that <span class="hero__feel"><em>feel</em> <span class="hand">right</span></span></h1>
         <p class="hero__loc">Chennai • GMT +5:30</p>
+        <p class="hero__open">Open to internships &amp; collaborations</p>
       </div>
       <div class="hero__art" aria-hidden="true">
         <svg class="hero__face desk" viewBox="0 0 600 580">
@@ -126,21 +127,38 @@
           <li>Hackathon teams</li>
         </ul>
         <h3 class="about__label">Toolbox</h3>
-        <ul class="tags">
-          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive design</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>Lucide React</li><li>Framer Motion</li><li>Python</li><li>C</li><li>C++</li><li>SQL</li><li>DBMS</li><li>Data structures in C</li><li>Git</li><li>GitHub</li><li>VS Code</li><li>Vercel</li>
-        </ul>
+        <dl class="toolbox">
+          <div><dt>Web</dt><dd><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive design</li></ul></dd></div>
+          <div><dt>Frameworks</dt><dd><ul class="tags"><li>React</li><li>Next.js</li></ul></dd></div>
+          <div><dt>Styling & UI</dt><dd><ul class="tags"><li>Tailwind CSS</li><li>shadcn/ui</li><li>Lucide React</li></ul></dd></div>
+          <div><dt>Animation</dt><dd><ul class="tags"><li>Framer Motion</li></ul></dd></div>
+          <div><dt>Languages</dt><dd><ul class="tags"><li>Python</li><li>C</li><li>C++</li></ul></dd></div>
+          <div><dt>Data & CS</dt><dd><ul class="tags"><li>SQL</li><li>DBMS</li><li>Data structures in C</li></ul></dd></div>
+          <div><dt>Tools</dt><dd><ul class="tags"><li>Git</li><li>GitHub</li><li>VS Code</li><li>Vercel</li></ul></dd></div>
+        </dl>
         <a class="btn-hand" href="mailto:taksheelyt@gmail.com">let's chat!</a>
       </div>
-      <figure class="polaroid">
-        <img src="images/sketch.webp" width="800" height="800" alt="Pencil sketch of Taksheel">
-      </figure>
+      <div class="about__side">
+        <figure class="polaroid">
+          <img src="images/sketch.webp" width="800" height="800" alt="Pencil sketch of Taksheel">
+        </figure>
+          <h3 class="about__label">A few things about me</h3>
+          <dl class="facts">
+            <div><dt><svg class="doodle" aria-hidden="true"><use href="#d-controller"/></svg>Currently playing</dt><dd>Valorant</dd></div>
+            <div><dt><svg class="doodle" aria-hidden="true"><use href="#d-music"/></svg>On repeat</dt><dd>Neeyum Naanum, Kavin Lavari</dd></div>
+            <div><dt><svg class="doodle" aria-hidden="true"><use href="#d-coffee"/></svg>Fuel</dt><dd>Filter coffee</dd></div>
+            <div><dt><svg class="doodle" aria-hidden="true"><use href="#d-football"/></svg>Weekends</dt><dd>Football</dd></div>
+            <div><dt><svg class="doodle" aria-hidden="true"><use href="#d-plane"/></svg>Always planning</dt><dd>The next trip</dd></div>
+            <div><dt><svg class="doodle" aria-hidden="true"><use href="#d-code"/></svg>Current obsession</dt><dd>Building something new</dd></div>
+          </dl>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot" id="connect">
   <svg class="doodle foot__pc" aria-hidden="true"><use href="#d-computer"/></svg>
-  <h2 class="foot__title">Say hi</h2>
+  <h2 class="foot__title">Got an idea?<br> Let's make it real.</h2>
   <ul class="foot__links">
     <li><a href="mailto:taksheelyt@gmail.com">taksheelyt@gmail.com</a></li>
     <li><a href="tel:+918610148413">+91 86101 48413</a></li>
@@ -150,6 +168,7 @@
     <p class="marquee__run">filter coffee first ✦ then code ✦ football on weekends ✦ one more game ✦ always hungry ✦ next stop, anywhere ✦&nbsp;</p>
   </div>
   <p class="foot__sig">Taksheel</p>
+  <a class="totop" href="#top"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 52 Q17 34 21 8 M8 20 Q15 13 21 6 Q26 13 33 19"/></svg>back to top</a>
 </footer>
 
 <script src="main.js"></script>
