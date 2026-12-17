@@ -63,3 +63,15 @@ const TILES = ['lighthouse', 'dosa', 'bus', 'kolam', 'central', 'jigarthanda', '
     addEventListener('resize', update); update();
   } else if (sec) sec.classList.add('is-static');
 })();
+
+// Section links scroll without putting #about / #connect in the address bar.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href*="#"]:not(.skip)');
+  if (!a || a.origin !== location.origin || a.pathname !== location.pathname) return;
+  const t = document.getElementById(a.hash.slice(1));
+  if (!t) return;
+  e.preventDefault();
+  t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+// Arriving from the other page (/#about, /work#brewmap): the browser has jumped already, so just tidy the address.
+if (location.hash && location.hash !== '#main') history.replaceState(null, '', location.pathname + location.search);
