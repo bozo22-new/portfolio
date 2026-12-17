@@ -11,7 +11,7 @@
   --text-dark: #2b1f1f;
   --grid-line: rgb(148 49 49 / 0.16);
   --hand: "Gochi Hand", cursive;
-  --sign: "Delicious Handrawn", cursive;
+  --sign: "Tanker", "Arial Narrow", sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
   --body: "Averia Serif Libre", Georgia, serif;
   --mono: "Geist Mono", ui-monospace, monospace;
@@ -56,7 +56,7 @@ main, .foot { padding-inline: calc(var(--rail) + clamp(12px, 3vw, 40px)); }
 .paper-grid { background-color: var(--paper); background-image: linear-gradient(var(--grid-line) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px); background-size: 34px 34px; }
 .hero__card { position: relative; max-width: 1180px; margin-inline: auto; min-height: min(78svh, 760px); border-radius: 36px; border: 14px solid var(--cherry); color: var(--cherry); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: clamp(28px, 5vw, 72px); overflow: clip; animation: card-in 700ms var(--ease-out) both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
-.sig { position: relative; display: inline-block; font: 400 clamp(3rem, 6vw, 5.2rem)/0.9 var(--sign); }
+.sig { position: relative; display: inline-block; font: 400 clamp(3.4rem, 7vw, 6rem)/0.9 var(--sign); letter-spacing: 0.01em; }
 .sig__line { position: absolute; left: -4%; right: -6%; bottom: -14px; width: 110%; height: 22px; color: var(--cherry); }
 .role { margin-top: 26px; font: 400 clamp(1.3rem, 2.2vw, 1.9rem)/1.1 var(--mono); letter-spacing: 0.02em; }
 .role span { display: inline-block; animation: drop 500ms var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 45ms); }
@@ -165,7 +165,8 @@ main, .foot { padding-inline: calc(var(--rail) + clamp(12px, 3vw, 40px)); }
 .marquee--ticker { font: 400 1.1rem/1 var(--hand); color: var(--almond); animation-duration: 30s; }
 .marquee--ticker .marquee__run { white-space: nowrap; }
 .foot > .marquee { justify-self: start; }
-.foot__sig { font: 400 3.4rem/1 var(--sign); color: var(--cherry-2); }
+.foot__sig { font: 400 3.4rem/1 var(--sign); color: var(--cherry-2); letter-spacing: 0.01em; }
+.name { font-family: var(--sign); font-size: 1.08em; letter-spacing: 0.01em; }
 
 /* Work page */
 .work-head { display: grid; justify-items: center; gap: 22px; padding-block: 24px 80px; text-align: center; }
