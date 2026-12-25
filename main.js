@@ -33,11 +33,16 @@ const TILES = ['lighthouse', 'dosa', 'bus', 'kolam', 'central', 'jigarthanda', '
     r.innerHTML = `<div class="rail__track">${(order.map(tile).join('')).repeat(2)}</div>`;
   });
 
-  // Marquees: duplicate the run once so translateX(-50%) loops cleanly
+  // Marquees: each half must be wider than the screen, or translateX(-50%) shows a gap. One spare copy covers late-loading fonts.
   document.querySelectorAll('[data-marquee]').forEach((m) => {
-    const clone = m.firstElementChild.cloneNode(true); clone.setAttribute('aria-hidden', 'true');
-    clone.querySelectorAll('a, button').forEach((a) => a.setAttribute('tabindex', '-1'));
-    m.append(clone);
+    const run = m.firstElementChild;
+    const half = Math.ceil(Math.max(innerWidth, screen.width) / run.offsetWidth) + 1;
+    m.style.animationDuration = parseFloat(getComputedStyle(m).animationDuration) * half + 's'; // same speed at any length
+    for (let i = 1; i < half * 2; i++) {
+      const clone = run.cloneNode(true); clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a, button').forEach((a) => a.setAttribute('tabindex', '-1'));
+      m.append(clone);
+    }
   });
 
   // Letter-by-letter entrance
